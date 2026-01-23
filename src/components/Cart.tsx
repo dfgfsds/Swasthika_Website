@@ -49,6 +49,10 @@ export function Cart({ items, onClose, vendorId
   const [paymentValue, setPaymentValue] = useState('')
   const [DeliveryChargeValue, setDeliveryChargeValue] = useState<any>();
   const navigate = useNavigate();
+  const [referrelCode, setReferrelCode] = useState('');
+  const [referrelCodeError, setReferrelCodeError] = useState('');
+  const [appliedReferralCode, setAppliedReferralCode] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
 
   const [triggerKey, setTriggerKey] = useState(0);
   const handleRefreshTrigger = () => {
@@ -263,6 +267,44 @@ export function Cart({ items, onClose, vendorId
     }
   }, [cartItemss]);
 
+  const handleReferrelSubmit = async () => {
+    setIsChecking(true);
+
+    const payload = {
+      updated_by: "user",
+      referral_code: referrelCode,
+      cart_id: user?.data?.cartId || localStorage.getItem('cartId'),
+    }
+
+    try {
+      const res = await axios.post(`${baseUrl}/add-referral-code/`, payload)
+      if (res) {
+        setIsChecking(false);
+        setAppliedReferralCode(true)
+        setReferrelCodeError("")
+      }
+
+    } catch (error: any) {
+      setIsChecking(false);
+      setReferrelCodeError(error?.response?.data?.message || "Failed to apply refferal code. Please try again.")
+
+    }
+  }
+
+  const handleRemoveReferrelSubmit = async () => {
+
+    try {
+      const res = await axios.delete(`${baseUrl}/remove-referral-code/${user?.data?.cartId || localStorage.getItem('cartId')}`)
+      setAppliedReferralCode(false)
+      setReferrelCode("")
+      setReferrelCodeError("")
+    } catch (error: any) {
+      setReferrelCodeError(error?.response?.data?.message || "Failed to apply refferal code. Please try again.")
+
+    }
+  }
+
+
   if (!cartItemss || cartItemss?.length === 0) {
     return (
       <div className="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-xl p-6 z-30">
@@ -429,6 +471,34 @@ export function Cart({ items, onClose, vendorId
             </div>
 
             <div>
+              <h4 className="font-semibold mb-2">Apply Refferal:</h4>
+
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="text"
+                  placeholder="Refferal code"
+                  // className="bg-white"
+                  value={referrelCode}
+                  onChange={(e: any) => setReferrelCode(e?.target?.value)}
+                  className={`bg-white w-full p-2 ${referrelCodeError ? 'border-[#a5291b] shadow-md border-2 rounded-md' : 'border-gray-300 border rounded-md'}`}
+                />
+                <button
+                  disabled={!referrelCode}
+                  onClick={appliedReferralCode ? handleRemoveReferrelSubmit : handleReferrelSubmit}
+                  // variant="outline"
+                  className="whitespace-nowrap bg-blue-600 hover:bg-blue-900 p-2 rounded-md text-white font-bold "
+                >
+                  {isChecking ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    appliedReferralCode ? 'Remove' : 'Apply'
+                  )}
+                </button>
+              </div>
+              {referrelCodeError && <p className="text-sm text-red-600">{referrelCodeError}</p>}
+            </div>
+
+            <div>
               <label className='text-xl font-semibold mb-6'>Payment Method</label>
               {paymentMethod?.map((item: any, i: any) => (
                 <label
@@ -480,7 +550,7 @@ export function Cart({ items, onClose, vendorId
             <div className="flex justify-between text-gray-600">
               <span className="text-muted-foreground">Delivery Charge</span>
               <span>
-               ₹{paymentValue === "cod"
+                ₹{paymentValue === "cod"
                   ? (
                     Number(getPaymentDeliveryPartnerData?.data?.data[0]?.own_delivery_charge || 0) +
                     Number(getPaymentDeliveryPartnerData?.data?.data[0]?.own_cod_delivery_charge || 0)

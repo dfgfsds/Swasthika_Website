@@ -44,6 +44,7 @@ import Testimonials from './components/Testimonials';
 import VideoSection from './components/VideoSection/VideoSection';
 import SubCategoriesProducts from './pages/SubCategoriesProduct';
 import ScrollToTop from './components/ScrollToTop';
+import BlogPage from './pages/BlogPage';
 
 
 export default function App() {
@@ -144,6 +145,8 @@ export default function App() {
                           <Route path="/shipping-policy" element={<ShippingPolicy />} />
                           <Route path="/order-view/:id" element={<OrderSingleView vendorId={vendorId} />} />
                           <Route path="/categories-product/:slug" element={<CategoriesProducts vendorId={vendorId} />} />
+                          <Route path="/blog" element={<BlogPage />} />
+                          
                           <Route
                             path="/categories-product/:slug/:subcategory"
                             element={<SubCategoriesProducts />}

@@ -43,6 +43,7 @@ const removeCoupon = `${baseUrl}/cart/`;
 const coupons = `${baseUrl}/coupons/`;
 const cartItemSizeVariants=`${baseUrl}/cart_with_cart_items_product_or_variant/`;
 const cartItemProductSizeVariants=`${baseUrl}/cart_with_cart_items_product_or_variant_refined/`;
+const blog = `${baseUrl}/blog/`;
 
 export default {
   cartCreate,
@@ -82,4 +83,5 @@ export default {
   coupons,
   cartItemSizeVariants,
   cartItemProductSizeVariants,
+  blog,
 };
