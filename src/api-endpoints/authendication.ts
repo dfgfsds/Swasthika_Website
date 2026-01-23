@@ -85,3 +85,12 @@ export const getDeliveryChargeApi = async (id:any,payload:any) => {
   const formattedQuery = id.endsWith('/') ? id : `${id}`;
   return axios.post(`${ApiUrls?.checkCourierCharge}${formattedQuery}`,payload);
 };
+
+
+// GET BLOGS API
+export const getBlogsApi = async (query: any) => {
+  const formattedQuery = query.endsWith('/') ? query : `${query}`;
+  return axios.get(
+      `${ApiUrls.blog}${formattedQuery}`
+  );
+}

@@ -232,11 +232,11 @@ export function CouponForm({ items, onApply, appliedCoupon,onChange }: any) {
             <input
               type="text"
               placeholder="Discount code"
-              className={`bg-white w-full p-2 ${error ? 'border-[#a5291b] shadow-md border-2 rounded-md' : 'border-gray-300'}`}
+              className={`bg-white w-full p-2 ${error ? 'border-[#a5291b] shadow-md border-2 rounded-md' : 'border-gray-300 border rounded-md'}`}
               value={code}
               onChange={(e: any) => setCode(e.target.value.toUpperCase())}
             />
-            <button disabled={!code || isChecking} onClick={handleCouponSubmit} className="whitespace-nowrap bg-green-600 hover:bg-green-900 p-2 rounded-md text-white font-bold ">
+            <button disabled={!code || isChecking} onClick={handleCouponSubmit} className="whitespace-nowrap bg-blue-600 hover:bg-blue-900 p-2 rounded-md text-white font-bold ">
 
               {isChecking ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
