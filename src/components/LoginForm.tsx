@@ -316,6 +316,7 @@ import { useNavigate } from 'react-router-dom';
 import { baseUrl } from '../api-endpoints/ApiUrls';
 import ApiUrls from '../api-endpoints/ApiUrls';
 import { Link } from 'react-router-dom';
+import { User } from 'lucide-react';
 
 const LoginForm = () => {
   const { vendorId } = useVendor();
@@ -330,7 +331,7 @@ const LoginForm = () => {
   const [userId, setUserId] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [timer, setTimer] = useState(0); // 🔹 For resend timer
-
+  const [referrerCode, setReferrerCode] = useState()
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({ email: '', password: '', mobile: '', otp: '' });
 
@@ -387,6 +388,7 @@ const LoginForm = () => {
       const response = await axios.post(ApiUrls.signIn, {
         ...formData,
         vendor_id: vendorId,
+        // referrer_user_code:referrerCode,
       });
 
       if (response?.data?.user_id) {
@@ -419,6 +421,7 @@ const LoginForm = () => {
       const res = await postSendSmsOtpUserApi({
         contact_number: mobile,
         vendor_id: vendorId,
+        referrer_user_code:referrerCode,
       });
       if (res?.data?.token) {
         setOtpSent(true);
@@ -530,6 +533,21 @@ const LoginForm = () => {
               {errors.password && <p className="text-sm text-red-500 mt-1">{errors.password}</p>}
             </div>
 
+               {/* referrels */}
+            {/* <div>
+              <label htmlFor="referrer_user_code" className="block text-sm font-medium text-gray-700">Referrer code</label>
+              <div className="relative mt-1">
+                <input
+                  id="referrer_user_code"
+                  type="text"
+                  placeholder="Enter Referrer code"
+                  onChange={(e:any) => setReferrerCode(e.target.value)}
+                  className={`mt-1 w-full px-4 py-2 border rounded-md focus:outline-none ${errors.mobile ? 'border-red-500' : 'border-gray-300'
+                    }`}
+                />
+              </div>
+            </div> */}
+
             {error && <p className="text-sm text-red-600 text-center">{error}</p>}
             <button
               type="submit"
@@ -562,6 +580,21 @@ const LoginForm = () => {
                 </p>
               )}
 
+            </div>
+
+            {/* referrels */}
+            <div>
+              <label htmlFor="referrer_user_code" className="block text-sm font-medium text-gray-700">Referrer code</label>
+              <div className="relative mt-1">
+                <input
+                  id="referrer_user_code"
+                  type="text"
+                  placeholder="Enter Referrer code"
+                  onChange={(e:any) => setReferrerCode(e.target.value)}
+                  className={`mt-1 w-full px-4 py-2 border rounded-md focus:outline-none ${errors.mobile ? 'border-red-500' : 'border-gray-300'
+                    }`}
+                />
+              </div>
             </div>
 
             {!otpSent ? (

@@ -163,6 +163,7 @@ export function Footer() {
               <ul className="space-y-2">
                 <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
                 <li><Link to="/about-us" className="hover:text-white transition-colors">About Us</Link></li>
+                <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
                 <li><Link to="/profile" className="hover:text-white transition-colors">My Account</Link></li>
                 <li><Link to="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
                 <li><Link to="/terms-conditions" className="hover:text-white transition-colors">Terms And Conditions</Link></li>

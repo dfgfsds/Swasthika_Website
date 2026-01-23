@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Lock, User, Phone, EyeOff, Eye, Loader } from 'lucide-react';
+import { Mail, Lock, User, Phone, EyeOff, Eye, Loader, Users } from 'lucide-react';
 // import { useAuth } from '../../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { postCreateUserAPi } from '../../api-endpoints/authendication';
@@ -18,6 +18,7 @@ export function CreateAccountForm({ vendorId }: any) {
   const [passwordShow, setPasswordShow] = useState(false);
   const imageUrl = 'https://img.freepik.com/free-vector/smiling-young-man-hoodie_1308-176157.jpg?t=st=1742883789~exp=1742887389~hmac=276a954f79d559893475b0e8f8b90da7f45a713cad804b0a8a3e57668378105b&w=740';
   const [loading, setLoading] = useState(false);
+  const [referrerCode, setReferrerCode] = useState()
 
   const handleSubmit = async (e: React.FormEvent) => {
     setLoading(true);
@@ -29,7 +30,8 @@ export function CreateAccountForm({ vendorId }: any) {
       contact_number: mobile,
       vendor: vendorId,
       created_by: name,
-      profile_image: imageUrl
+      profile_image: imageUrl,
+      referrer_user_code: referrerCode,
     }
     logEvent(analytics, 'register', {
       name: name,
@@ -51,8 +53,8 @@ export function CreateAccountForm({ vendorId }: any) {
         navigate('/profile');
       }
 
-    } catch (err:any) {
-          setLoading(false);
+    } catch (err: any) {
+      setLoading(false);
       setError(err?.response?.data?.error || 'Failed to create account');
     }
   };
@@ -134,6 +136,22 @@ export function CreateAccountForm({ vendorId }: any) {
           )}
         </div>
       </div>
+
+      <div>
+        <label htmlFor="contact_number" className="block text-sm font-medium text-gray-700">
+          Referrer code
+        </label>
+        <div className="mt-1 relative">
+          <Users className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+          <input
+            id="referrer_user_code"
+            type="text"
+            onChange={(e: any) => setReferrerCode(e.target.value)}
+            className="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
 
       {error && (
         <p className="text-red-500 text-sm">{error}</p>

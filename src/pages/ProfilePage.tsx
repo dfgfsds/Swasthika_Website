@@ -3,6 +3,7 @@ import { AddressManager } from '../components/profile/AddressManager';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, User } from 'lucide-react';
 import { useState } from 'react';
+import ReferralAccount from '../components/profile/ReferralAccount';
 
 export function ProfilePage({vendorId}:any) {
   const userName: any = localStorage.getItem('userName');
@@ -49,6 +50,7 @@ export function ProfilePage({vendorId}:any) {
           <div className="grid grid-cols-1 gap-8">
             <AddressManager />
             <OrderHistory vendorId={vendorId}/>
+            <ReferralAccount/>
           </div>
         </div>
       </div>
